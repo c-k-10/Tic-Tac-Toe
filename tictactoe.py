@@ -1,29 +1,7 @@
 import os 
-from tabulate import tabulate
 os.system("cls")
 
 def ausgabe(feld):
-    #--------------------------------------------------------------
-    # # Spielfeld ohne Kopfzeile rendern
-    # table = tabulate(feld, tablefmt="grid")
-
-    # # Zeilennummern einfügen (manuell)
-    # lines = table.split("\n")
-    # new_lines = []
-
-    # for i, line in enumerate(lines):
-    #     # Nur Datenzeilen bekommen Nummern
-    #     if i in (1, 3, 5):  # Positionen der 3 Datenzeilen im grid-Format
-    #         row_num = str(((i // 2) + 1))
-    #         new_lines.append(f"{row_num} {line}")
-    #     else:
-    #         new_lines.append(f"  {line}")
-
-    # # Ausgabe mit Spaltennummern
-    # print("    1   2   3")
-    # print("\n".join(new_lines))
-    #--------------------------------------------------------------
-    # selber
     print("    1   2   3")
     print("  +---+---+---+")
 
@@ -75,13 +53,11 @@ def check_win(feld, nr, spieler):
             if feld[i][k] == "-":
                 unentschieden = False
 
-    if unentschieden == True:
+    if unentschieden == True and win == False:
         print("Unentschieden!")
         win = True
     
     return win
-
-    #unentschieden 
 
 def eingabe(nr, feld):
     while True:
@@ -157,4 +133,3 @@ while wahl == 'y':
             continue
         else: 
             break
-    
